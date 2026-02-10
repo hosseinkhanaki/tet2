@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h2>Admin Dashboard</h2>
+  <button class="danger" onclick="logout()">Logout</button>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <button onclick="openSection('users')">Users</button>
+    <button onclick="openSection('province')">Province</button>
+    <button onclick="openSection('city')">City</button>
+    <button onclick="openSection('village')">Village</button>
+    <button onclick="openSection('factory')">Factory</button>
+    <button onclick="openSection('measure-unit')">Measure Unit</button>
+    <button onclick="openSection('pesticide')">Pesticide</button>
+  </aside>
+
+  <main class="content">
+    <h3 id="sectionTitle">Users</h3>
+
+    <!-- Users search -->
+    <div id="searchBox" class="card hidden">
+      <h4>Search User by ID</h4>
+      <div class="row">
+        <input id="searchId" placeholder="Enter user_id (e.g. 2)">
+        <button type="button" onclick="searchUser()">Search</button>
+        <button type="button" class="ghost" onclick="loadTable()">Show All</button>
+        <button type="button" class="ghost" onclick="resetUserForm()">New User</button>
+      </div>
+    </div>
+
+    <!-- Create/Edit form -->
+    <form id="createForm" class="card">
+      <h4 id="formTitle">Create</h4>
+      <div id="formFields" class="grid"></div>
+      <button id="submitBtn" type="submit">Submit</button>
+    </form>
+
+    <!-- Table -->
+    <div class="card">
+      <h4>Records</h4>
+      <div class="table-wrap">
+        <table class="table">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
